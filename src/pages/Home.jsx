@@ -7,6 +7,17 @@ import Navbar from '../components/Navbar'
 export default function Home() {
     const [text, setText] = useState('')
     const [letters, setLetters] = useState({})
+    const savedItems = JSON.parse(localStorage.getItem('savedItems')) || []
+
+    function saveItem(text) {
+        const item = {
+            text,
+            letters,
+            timestamp: new Date().toISOString()
+        }
+        savedItems.push(item)
+        localStorage.setItem('savedItems', JSON.stringify(savedItems))
+    }
 
     useEffect(() => {
 
@@ -64,7 +75,9 @@ export default function Home() {
                     <Button variant="contained" startIcon={<SaveIcon />} color="primary" onClick={() => saveItem(text)}>Salvar</Button>
                 )}
                 <Container maxWidth="md">
-                    <Typography variant="h4" sx={{ mb: 2 }}>Resultados</Typography>
+                    {text.trim().length > 0 && (
+                        <Typography variant="h4" sx={{ mb: 2 }}>Resultados</Typography>
+                    )}
                     <Container sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
                         {Object.entries(letters).sort((a, b) => (b[1] - a[1])).map(([letter, count]) => (
                             <LetterCard key={letter} letter={letter} count={count} />
