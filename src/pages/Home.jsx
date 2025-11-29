@@ -1,0 +1,77 @@
+import { Save as SaveIcon } from '@mui/icons-material'
+import { Box, Button, Container, TextField, Typography } from '@mui/material'
+import { useEffect, useState } from 'react'
+import LetterCard from '../components/LetterCard'
+import Navbar from '../components/Navbar'
+
+export default function Home() {
+    const [text, setText] = useState('')
+    const [letters, setLetters] = useState({})
+
+    useEffect(() => {
+
+        function withoutAccent(text) {
+            text = text.toLowerCase();
+            let res = text.replace(/[áàâãä]/g, 'a').replace(/[éèêë]/g, 'e').replace(/[íìîï]/g, 'i').replace(/[óòôõö]/g, 'o').replace(/[úùûü]/g, 'u')
+            count(res)
+        }
+
+        function count(text) {
+            const letterCount = text.split('').reduce((acc, letter) => {
+                if (letter.trim() !== '') {
+                    acc[letter] = (acc[letter] || 0) + 1
+                }
+                return acc
+            }, {})
+            setLetters(letterCount)
+        }
+        withoutAccent(text)
+    }, [text])
+
+    return (
+        <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+            <Navbar />
+            <Container maxWidth="md" sx={{
+                flexGrow: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'flex-start',
+                gap: 4,
+                py: 8
+            }}>
+                <Typography variant="h2" component="h1" sx={{
+                    background: 'linear-gradient(to right, #646cff, #9089fc)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    fontWeight: 'bold',
+                    textAlign: 'center'
+                }}>
+                    Contador de Letras
+                </Typography>
+
+                <TextField
+                    fullWidth
+                    multiline
+                    rows={4}
+                    variant="outlined"
+                    placeholder="Digite uma frase aqui!"
+                    value={text}
+                    onChange={(e) => setText(e.target.value)}
+                    sx={{ maxWidth: 800 }}
+                />
+                {text.trim().length > 0 && (
+                    <Button variant="contained" startIcon={<SaveIcon />} color="primary" onClick={() => saveItem(text)}>Salvar</Button>
+                )}
+                <Container maxWidth="md">
+                    <Typography variant="h4" sx={{ mb: 2 }}>Resultados</Typography>
+                    <Container sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
+                        {Object.entries(letters).sort((a, b) => (b[1] - a[1])).map(([letter, count]) => (
+                            <LetterCard key={letter} letter={letter} count={count} />
+                        ))}
+                    </Container>
+                </Container>
+            </Container>
+        </Box>
+    )
+}
