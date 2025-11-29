@@ -89,7 +89,7 @@ export default function Home() {
                     {text.trim().length > 0 && (
                         <Typography variant="h4" sx={{ mb: 2 }}>Resultados</Typography>
                     )}
-                    <Container sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
+                    <Container sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', justifyContent: 'center' }}>
                         {Object.entries(letters).sort((a, b) => (b[1] - a[1])).map(([letter, count]) => (
                             <LetterCard key={letter} letter={letter} count={count} />
                         ))}
