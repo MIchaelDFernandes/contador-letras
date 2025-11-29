@@ -3,20 +3,31 @@ import { Box, Button, Container, TextField, Typography } from '@mui/material'
 import { useEffect, useState } from 'react'
 import LetterCard from '../components/LetterCard'
 import Navbar from '../components/Navbar'
+import { Alert, Snackbar } from '@mui/material'
 
 export default function Home() {
     const [text, setText] = useState('')
     const [letters, setLetters] = useState({})
+    const [openSuccess, setOpenSuccess] = useState(false)
+    const [openError, setOpenError] = useState(false)
     const savedItems = JSON.parse(localStorage.getItem('savedItems')) || []
 
     function saveItem(text) {
-        const item = {
-            text,
-            letters,
-            timestamp: new Date().toISOString()
+        try {
+            const item = {
+                text,
+                letters,
+                timestamp: new Date().toISOString()
+            }
+            savedItems.push(item)
+            localStorage.setItem('savedItems', JSON.stringify(savedItems))
+            console.log(savedItems)
+            setOpenSuccess(true)
+
+        } catch (error) {
+            console.error('Erro ao salvar item:', error)
+            setOpenError(true)
         }
-        savedItems.push(item)
-        localStorage.setItem('savedItems', JSON.stringify(savedItems))
     }
 
     useEffect(() => {
@@ -85,6 +96,26 @@ export default function Home() {
                     </Container>
                 </Container>
             </Container>
+            <Snackbar open={openSuccess} onClose={() => setOpenSuccess(false)} autoHideDuration={6000} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+                <Alert
+                    onClose={() => setOpenSuccess(false)}
+                    severity="success"
+                    variant="filled"
+                    sx={{ width: '100%' }}
+                >
+                    Salvo com sucesso!
+                </Alert>
+            </Snackbar >
+            <Snackbar open={openError} onClose={() => setOpen(false)} autoHideDuration={6000} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+                <Alert
+                    onClose={() => setOpen(false)}
+                    severity="error"
+                    variant="filled"
+                    sx={{ width: '100%' }}
+                >
+                    Erro ao salvar item!
+                </Alert>
+            </Snackbar >
         </Box>
     )
 }
