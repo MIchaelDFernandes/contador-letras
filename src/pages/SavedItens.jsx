@@ -1,8 +1,22 @@
 import { Container, Stack, Typography } from "@mui/material";
 import Navbar from "../components/Navbar";
 import SavedCard from "../components/SavedCard";
+import { useEffect } from "react";
+import { useState } from "react";
 
 export default function SavedItens() {
+    const [savedItems, setSavedItems] = useState([])
+    useEffect(() => {
+        const savedItems = JSON.parse(localStorage.getItem('savedItems')) || []
+        setSavedItems(savedItems)
+    }, [])
+
+    function deleteItem(id) {
+        const updatedItems = savedItems.filter(item => item.timestamp !== id)
+        localStorage.setItem('savedItems', JSON.stringify(updatedItems))
+        setSavedItems(updatedItems)
+    }
+
     return (
         <Stack sx={{ minHeight: '100vh', backgroundColor: '#1a1a1a' }}>
             <Navbar />
@@ -18,10 +32,9 @@ export default function SavedItens() {
                     Itens Salvos
                 </Typography>
                 <Stack spacing={2}>
-                    <SavedCard letter="A" count={10} />
-                    <SavedCard letter="B" count={10} />
-                    <SavedCard letter="C" count={10} />
-                    <SavedCard letter="D" count={10} />
+                    {savedItems.map((item) => (
+                        <SavedCard key={item.timestamp} text={item.text} letters={item.letters} id={item.timestamp} deleteItem={deleteItem} />
+                    ))}
                 </Stack>
             </Container>
         </Stack>
