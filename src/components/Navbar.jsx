@@ -24,7 +24,7 @@ export default function Navbar() {
                         textDecoration: 'none'
                     }}
                 >
-                    LETTER COUNTER
+                    FREQUÊNCIA DE LETRAS
                 </Typography>
                 <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
                     {[
