@@ -69,7 +69,7 @@ export default function Home() {
                     fontWeight: 'bold',
                     textAlign: 'center'
                 }}>
-                    Contador de Letras
+                    Qual a frequência de cada letra?
                 </Typography>
 
                 <TextField
