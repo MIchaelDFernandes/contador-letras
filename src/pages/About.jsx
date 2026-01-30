@@ -1,7 +1,7 @@
 import { Container, Stack, Typography, Box } from "@mui/material";
 import Navbar from "../components/Navbar";
 import painelImage from "../assets/painel_natal_arthurricci.webp";
-import { Flare } from "@mui/icons-material";
+import BackpackIcon from '@mui/icons-material/Backpack';
 
 export default function About() {
     return (
@@ -27,7 +27,7 @@ export default function About() {
                             display: { xs: 'none', sm: 'block' }
                         }}
                     >
-                        <Flare sx={{ fontSize: 80 }} />
+                        <BackpackIcon sx={{ fontSize: 80 }} />
                     </Box>
 
                     <Box
@@ -40,7 +40,7 @@ export default function About() {
                         <Box
                             component="img"
                             src={painelImage}
-                            alt="About Us"
+                            alt="Sobre o projeto"
                             sx={{
                                 width: '100%',
                                 height: { xs: '300px', md: '600px' },
