@@ -29,7 +29,7 @@ export default function Navbar() {
                 <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
                     {[
                         { label: 'Início', path: '/', icon: <Home />, end: true },
-                        { label: 'Itens Salvos', path: '/saved-items', icon: <History /> },
+                        { label: 'Frases Salvas', path: '/saved-items', icon: <History /> },
                         { label: 'Sobre', path: '/about', icon: <Info /> }
                     ].map((item) => (
                         <NavLink key={item.path} to={item.path} end={item.end}>
