@@ -1,6 +1,7 @@
 import { Container, Stack, Typography } from "@mui/material";
 import Navbar from "../components/Navbar";
 import SavedCard from "../components/SavedCard";
+import EmptyStateCard from "../components/EmptyStateCard";
 import { useEffect } from "react";
 import { useState } from "react";
 
@@ -32,9 +33,16 @@ export default function SavedItens() {
                     Itens Salvos
                 </Typography>
                 <Stack spacing={2}>
-                    {savedItems.map((item) => (
+                    {savedItems.length >0 ? savedItems.map((item) => (
                         <SavedCard key={item.timestamp} text={item.text} letters={item.letters} id={item.timestamp} deleteItem={deleteItem} />
-                    ))}
+                    )
+                    ) : (
+                        <Container maxWidth="md">
+                            <EmptyStateCard />
+                        </Container>
+
+                    )}
+
                 </Stack>
             </Container>
         </Stack>
