@@ -2,15 +2,16 @@ import { Container, Stack, Typography } from "@mui/material";
 import Navbar from "../components/Navbar";
 import SavedCard from "../components/SavedCard";
 import EmptyStateCard from "../components/EmptyStateCard";
-import { useEffect } from "react";
 import { useState } from "react";
 
 export default function SavedItens() {
-    const [savedItems, setSavedItems] = useState([])
-    useEffect(() => {
-        const savedItems = JSON.parse(localStorage.getItem('savedItems')) || []
-        setSavedItems(savedItems)
-    }, [])
+    const [savedItems, setSavedItems] = useState(() => {
+        try {
+            return JSON.parse(localStorage.getItem("savedItems")) || [];
+        } catch {
+            return [];
+        }
+    });
 
     function deleteItem(id) {
         const updatedItems = savedItems.filter(item => item.timestamp !== id)
