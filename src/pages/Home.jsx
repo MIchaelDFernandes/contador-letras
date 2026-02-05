@@ -1,5 +1,5 @@
 import { Save as SaveIcon } from '@mui/icons-material'
-import { Box, Button, Container, TextField, Typography } from '@mui/material'
+import {Box, Button, Container, Divider, TextField, Typography} from '@mui/material'
 import { useEffect, useState } from 'react'
 import LetterCard from '../components/LetterCard'
 import Navbar from '../components/Navbar'
@@ -13,12 +13,18 @@ export default function Home() {
     const savedItems = JSON.parse(localStorage.getItem('savedItems')) || []
 
     function saveItem(text) {
+        // Check if the text is already saved
+        const isSaved = savedItems.some(savedItem => savedItem.text.toLowerCase() === text.toLowerCase())
+        if (isSaved) return
+
         try {
             const item = {
                 text,
                 letters,
                 timestamp: new Date().toISOString()
             }
+
+
             savedItems.push(item)
             localStorage.setItem('savedItems', JSON.stringify(savedItems))
             console.log(savedItems)
@@ -85,9 +91,13 @@ export default function Home() {
                 {text.trim().length > 0 && (
                     <Button variant="contained" startIcon={<SaveIcon />} color="primary" onClick={() => saveItem(text)}>Salvar</Button>
                 )}
-                <Container maxWidth="md">
+                <Container maxWidth="md" sx={{textAlign: 'center'}}>
                     {text.trim().length > 0 && (
-                        <Typography variant="h4" sx={{ mb: 2 }}>Resultados</Typography>
+                        <>
+                            <Typography variant="h4" sx={{ mb: 2 }}>Resultados</Typography>
+                            <Divider sx={{ mb: 4 }}/>
+                        </>
+
                     )}
                     <Container sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', justifyContent: 'center' }}>
                         {Object.entries(letters).sort((a, b) => (b[1] - a[1])).map(([letter, count]) => (
@@ -96,7 +106,7 @@ export default function Home() {
                     </Container>
                 </Container>
             </Container>
-            <Snackbar open={openSuccess} onClose={() => setOpenSuccess(false)} autoHideDuration={6000} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+            <Snackbar open={openSuccess} onClose={() => setOpenSuccess(false)} autoHideDuration={4000} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
                 <Alert
                     onClose={() => setOpenSuccess(false)}
                     severity="success"
@@ -106,9 +116,9 @@ export default function Home() {
                     Salvo com sucesso!
                 </Alert>
             </Snackbar >
-            <Snackbar open={openError} onClose={() => setOpen(false)} autoHideDuration={6000} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+            <Snackbar open={openError} onClose={() => setOpenError(false)} autoHideDuration={4000} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
                 <Alert
-                    onClose={() => setOpen(false)}
+                    onClose={() => setOpenError(false)}
                     severity="error"
                     variant="filled"
                     sx={{ width: '100%' }}
