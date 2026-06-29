@@ -1,9 +1,18 @@
 import { Save as SaveIcon } from '@mui/icons-material'
-import {Box, Button, Container, Divider, TextField, Typography} from '@mui/material'
+import {
+    Alert, 
+    Box, 
+    Button, 
+    Container, 
+    Divider, 
+    FormControlLabel, 
+    Snackbar, 
+    Switch, 
+    TextField, 
+    Typography} from '@mui/material'
 import { useEffect, useState } from 'react'
 import LetterCard from '../components/LetterCard'
 import Navbar from '../components/Navbar'
-import { Alert, Snackbar } from '@mui/material'
 
 export default function Home() {
     const [text, setText] = useState('')
@@ -95,6 +104,11 @@ export default function Home() {
                     {text.trim().length > 0 && (
                         <>
                             <Typography variant="h4" sx={{ mb: 2 }}>Resultados</Typography>
+                            <FormControlLabel
+                                control={<Switch />}
+                                label="Ordenar por frequência"
+                                sx={{ mb: 2 }}
+                            />
                             <Divider sx={{ mb: 4 }}/>
                         </>
 
