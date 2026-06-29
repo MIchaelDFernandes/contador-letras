@@ -10,6 +10,8 @@ import {
     Switch, 
     TextField, 
     Typography} from '@mui/material'
+import OrderAlphabetically from '../utils/OrderAlphabetically'
+import OrderByFrequencyThenAlphabetically from '../utils/OrderByFrequencyThenAlphaberically'
 import { useEffect, useState } from 'react'
 import LetterCard from '../components/LetterCard'
 import Navbar from '../components/Navbar'
@@ -19,6 +21,7 @@ export default function Home() {
     const [letters, setLetters] = useState({})
     const [openSuccess, setOpenSuccess] = useState(false)
     const [openError, setOpenError] = useState(false)
+    const [orderByFrequency, setOrderByFrequency] = useState(false)
     const savedItems = JSON.parse(localStorage.getItem('savedItems')) || []
 
     function saveItem(text) {
@@ -107,6 +110,8 @@ export default function Home() {
                             <FormControlLabel
                                 control={<Switch />}
                                 label="Ordenar por frequência"
+                                checked={orderByFrequency}
+                                onChange={(e) => setOrderByFrequency(e.target.checked)}
                                 sx={{ mb: 2 }}
                             />
                             <Divider sx={{ mb: 4 }}/>
@@ -114,7 +119,9 @@ export default function Home() {
 
                     )}
                     <Container sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', justifyContent: 'center' }}>
-                        {Object.entries(letters).sort((a, b) => (b[1] - a[1])).map(([letter, count]) => (
+                        {orderByFrequency ? OrderByFrequencyThenAlphabetically(letters).map(([letter, count]) => (
+                            <LetterCard key={letter} letter={letter} count={count} />
+                        )) : OrderAlphabetically(letters).map(([letter, count]) => (
                             <LetterCard key={letter} letter={letter} count={count} />
                         ))}
                     </Container>
